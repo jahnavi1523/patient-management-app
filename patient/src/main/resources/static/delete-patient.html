@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Delete Patient</h2>
+<form id="deleteForm">
+  ID: <input type="number" id="id"><br><br>
+  <input type="submit" value="Delete Patient">
+</form>
+<p id="result"></p>
+
+<script>
+document.getElementById('deleteForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let id = document.getElementById('id').value;
+    fetch('/patients/' + id, {
+        method: 'DELETE'
+    })
+    .then(response => response.text())
+    .then(data => {
+        document.getElementById('result').textContent = data;
+    });
+});
+</script>
+</body>
+</html>

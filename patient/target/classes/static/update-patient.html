@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Update Patient</h2>
+<form id="updateForm">
+  ID: <input type="number" id="id"><br><br>
+  Name: <input type="text" id="name"><br><br>
+  Disease: <input type="text" id="disease"><br><br>
+  <input type="submit" value="Update Patient">
+</form>
+<p id="result"></p>
+
+<script>
+document.getElementById('updateForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    let id = document.getElementById('id').value;
+    let name = document.getElementById('name').value;
+    let disease = document.getElementById('disease').value;
+    fetch('/patients/' + id, {
+        method: 'PUT',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({name: name, disease: disease})
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById('result').textContent = 'Updated Patient: ' + JSON.stringify(data);
+    });
+});
+</script>
+</body>
+</html>
